@@ -1,0 +1,77 @@
+{
+  "name": "cortico-world-hindsight",
+  "version": "0.1.5",
+  "type": "module",
+  "description": "Cortico World: long-term memory over a self-hosted Hindsight server (remember, recall, reflect, knowledge pages, automatic transcript retention)",
+  "license": "MIT",
+  "keywords": [
+    "cortico-world",
+    "cortico",
+    "hindsight",
+    "memory",
+    "coopanion"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.28.6",
+  "author": "bluemika111",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bluemika111/cortico-world-hindsight.git"
+  },
+  "homepage": "https://github.com/bluemika111/cortico-world-hindsight#readme",
+  "bugs": {
+    "url": "https://github.com/bluemika111/cortico-world-hindsight/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "main": "./src/index.ts",
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "Hindsight",
+    "webUiClient": "dist/webui.js",
+    "locales": {
+      "zh": {
+        "displayName": "Hindsight 记忆",
+        "description": "把 Coo 的长期记忆放在你自己的 Hindsight 服务上：主动记住、按需召回、复盘过去，每轮对话自动写入，并提供一个连接与记忆的面板。"
+      },
+      "en": {
+        "displayName": "Hindsight",
+        "description": "Long-term memory on your own Hindsight server: remember, recall and reflect on demand, automatic per-turn retention, and a panel for connection and memories."
+      }
+    },
+    "tags": [
+      "memory",
+      "external-setup",
+      "companion",
+      "internal-state",
+      "high-cost"
+    ],
+    "describe": "describe.json"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "describe.json"
+  ],
+  "scripts": {
+    "build": "esbuild src/webui/client.ts --bundle --format=esm --platform=browser --target=es2020 --outfile=dist/webui.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "prepublishOnly": "corepack pnpm run build && corepack pnpm exec vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "cortico": "^0.2.3",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

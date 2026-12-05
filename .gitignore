@@ -1,0 +1,12 @@
+node_modules/
+*.log
+scratch/
+
+# 测试与构建配置只留在开发机上，不进公开仓库。
+tests/
+tsconfig.json
+tsconfig.web.json
+vitest.config.ts
+pnpm-lock.yaml
+pnpm-workspace.yaml
+AGENTS.md
